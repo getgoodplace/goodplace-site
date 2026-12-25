@@ -352,7 +352,7 @@ FAQ = [
     ("How much do I need to put down?", DEPOSITS["qmi"] + " " + DEPOSITS["tbb"]),
     ("Do I have to use Larkmoor Home Lending?", "No. You may use any lender. Some offers require financing with Larkmoor Home Lending, and each offer says so in its terms."),
     ("Can my real estate agent come with me?", "Yes. " + AGENT_COOP),
-    ("What does the HOA fee cover?", "It differs by neighborhood, and each neighborhood's page lists what its fee covers. Fees today run from $40 a month at Halden Fields to $185 a month at Alder Row, where the HOA also maintains the buildings."),
+    ("What does the HOA fee cover?", "It differs by neighborhood, and each neighborhood's page lists what its fee covers. At Alder Row, where the HOA also maintains the buildings, the fee is $185 a month."),
     ("Is the basement finished?", "Homestead plans come with an unfinished basement with a bath rough-in. A finished basement is an option that must be chosen before the building permit is filed. Townhomes have no basement."),
     ("Can I change a floor plan?", "Each plan has structural options, such as a third garage bay or a bedroom in place of the loft. Larkmoor does not move walls beyond those options."),
     ("Can I rent out my home?", "Single-family neighborhoods have no rental limit beyond city rules. At Alder Row, no more than 15 percent of homes may be rented at one time and short-term rentals are not allowed."),
