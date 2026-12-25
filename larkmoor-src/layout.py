@@ -58,13 +58,17 @@ def img(name, alt, wide=False, cls=""):
     return f'<img src="{f}" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy"{f" class={cls}" if cls else ""}>'
 
 def bar_tag(community):
-    """Goodplace's line of code. Empty until the bar is built and settings.json names where it lives."""
-    origin = SETTINGS.get("bar_origin")
-    if not origin:
-        return ""
+    """Goodplace's line of code. Empty until settings.json names where the bar lives and the two
+    words of the community's Goodplace address. The bar speaks for one community, and its script
+    draws nothing for a tag that names none, so a page gets the line only when it has both words:
+    its own community's, or `default_community`'s on a page that belongs to no one community."""
+    origin = SETTINGS.get("bar_origin", "").rstrip("/")
     word = SETTINGS.get("builder_word", "")
-    cw = SETTINGS.get("community_words", {}).get(community or "", "")
-    return f'<script async src="{origin}/bar.js" data-goodplace="{word}{"/" + cw if cw else ""}"></script>\n'
+    words = SETTINGS.get("community_words", {})
+    cw = words.get(community or "", "") or words.get(SETTINGS.get("default_community", ""), "")
+    if not (origin and word and cw):
+        return ""
+    return f'<script async src="{origin}/bar.js" data-goodplace="{word}/{cw}"></script>\n'
 
 def visit_form(community=None, home=None, plan=None, heading="Schedule a visit", button="Request a visit", interest=False):
     opts = "".join(f'<option value="{e(COMMUNITIES[k]["name"])}"{" selected" if k == community else ""}>{e(COMMUNITIES[k]["name"])}, {e(COMMUNITIES[k]["city"])}</option>' for k in COMMUNITY_ORDER)

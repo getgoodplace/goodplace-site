@@ -36,9 +36,23 @@ drawings are turned from SVG into PNG in a browser).
 
 ## Goodplace's line of code
 
-`layout.py` writes one script tag just before `</body>` on every page, once `settings.json` has
-`bar_origin` and `builder_word`. A page that belongs to one community also carries that
-community's word, from `community_words`.
+`layout.py` writes one script tag just before `</body>`, from four values in `settings.json`:
+
+- `bar_origin`: the address Goodplace is served from. It must be one that answers without a
+  sign-in wall, or the bar's frame is refused.
+- `builder_word` and `community_words`: the two words of each community's Goodplace address,
+  `/<builder>/<community>`. They exist only once Larkmoor has been set up in Goodplace and the
+  community is published, so they are filled in after that. `community_words` maps this site's
+  name for a community (`juniper-bench`) to Goodplace's word for it.
+- `default_community`: the community a page speaks for when it belongs to no one community (the
+  home page, About, the floor plan library). Empty means those pages carry no bar.
+
+The bar speaks for one community, and its script draws nothing for a tag that names none. So a
+page gets the line only when both words are known. With all five communities named, 36 of the
+81 pages carry it. With a default community as well, all 81 do.
+
+The bar opens only on the website named on Larkmoor's record in Goodplace, over https. So the
+address typed at setup must be the address this site is served from (`site_origin`).
 
 ## Rules
 
