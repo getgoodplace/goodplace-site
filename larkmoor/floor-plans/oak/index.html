@@ -52,4 +52,5 @@
 <p>&copy; 2026 Larkmoor Homes, LLC &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/accessibility/">Accessibility</a> &middot; <a href="/credits/">Photo credits</a> &middot; <a href="/about/careers/">Careers</a></p></div>
 </div></footer>
 <script>document.querySelectorAll('form.visit').forEach(function(f){f.addEventListener('submit',function(ev){ev.preventDefault();var b=f.querySelector('button');b.disabled=true;b.textContent='Sending';fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign(Object.fromEntries(new FormData(f)),{page:location.pathname}))}).then(function(r){if(!r.ok)throw 0;f.innerHTML='<h3>Thank you</h3><p>We have your request and will be in touch shortly.</p>'}).catch(function(){b.disabled=false;b.textContent='Try again';})})});</script>
+<script async src="https://try.getgoodplace.com/bar.js" data-goodplace="larkmoor-homes/alder-row"></script>
 </body></html>

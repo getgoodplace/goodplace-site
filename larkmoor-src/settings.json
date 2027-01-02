@@ -1,7 +1,13 @@
 {
   "site_origin": "https://larkmoor-homes.vercel.app",
-  "bar_origin": "",
-  "builder_word": "",
-  "community_words": {},
+  "bar_origin": "https://try.getgoodplace.com",
+  "builder_word": "larkmoor-homes",
+  "community_words": {
+    "juniper-bench": "juniper-bench",
+    "wren-hollow": "wren-hollow",
+    "halden-fields": "halden-fields",
+    "alder-row": "alder-row",
+    "sorrel-ridge": "sorrel-ridge"
+  },
   "default_community": ""
 }
